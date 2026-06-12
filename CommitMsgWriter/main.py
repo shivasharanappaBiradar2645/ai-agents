@@ -103,6 +103,7 @@ git stauts: {status}
             print("Commiting .... ")
             subprocess.run(["git","commit","-m",outputMsg])
             print("Done")
+            return
         elif option == "e":
             print("Exiting ")
             return
