@@ -1,0 +1,63 @@
+Document loader: tp list[document]: page content,metadata
+pyPdfLoader pdf
+Directry loader 
+Webbased loader
+untructured loader
+
+fixed vs semantic chunking
+
+chunking variables
+size: 200-1000 sweet
+overlap: 10-20%
+split boundary:fixed,recursive,semantic
+typt
+
+
+stratergies
+fixed chunking:for prototypenot for prod
+recursive spliitng: at natural boundaries: paragraph,lines,sentences clayses
+semantic chunking:embed each sentence,compare adjacent, split when similarity drops
+late chunking: embed than chunk. depends on model. eg jina embeddings
+
+5 FAILURE MODES
+bad chunking
+embedding mismatch
+retrieval noise
+context overflow
+hallunication
+
+vector search fails:product codes,acronyms,error codes,exct names
+
+BM25: exact smatchies,rare terms,codes iD its good in it
+
+Hybrid search
+vector search,bm25 search parallel
+rank 
+final result
+
+
+VECTOR , BM25 , ENSEMBLE RETRIEVER
+
+consideration: bm25 rebuild,k value, tune weight,latency
+
+
+Observability
+3 pillars: strucutred logging, metric collection, instrumented llm
+
+
+hnsw
+2 parameters: 
+M max connection: 
+	low : smaller index,faster builds
+	high: larger index,higher accuracy
+ef search effort
+	low: faster
+	high: accuracy
+
+Production Tradeof
+ASM: accuracy speed memory 
+
+
+request flow: client,rate,security,cache,output,metricslogging,json 
+
+
