@@ -177,3 +177,6 @@ cython_debug/
 quotes.db
 
 .internship
+emails.json
+.starfireraven
+memory
