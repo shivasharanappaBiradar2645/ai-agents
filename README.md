@@ -13,8 +13,10 @@ Personal workspace for testing AI agents, Model Context Protocol (MCP), local LL
   * `mcpclient.py` – Async MCP client for tool invocation.
   * `localollama.py` – Local agent tool-calling loop using Ollama.
   * `toolcalliing.py` – OpenAI-compatible function calling loop with Zhipu GLM.
-  * `learnProdRag/NOTES` – Production RAG architecture notes (chunking, hybrid search, HNSW, observability).
+* **`scraping_bots.py`** – Autonomous lead-scraping agent combining Azure AI Foundry (`gpt-4.1-mini`), Apify, Exa, and Firecrawl with budgeting and circuit breakers.
+* **`voice_assistant.py`** – Real-time voice assistant combining Moonshine Voice (VAD, streaming STT, and Kokoro TTS) with Groq / Gemini.
 * **`scrap.py` / `scrap2.py`** – Quick scratchpads for multi-turn ZAI chat and Ollama multimodal vision testing.
+
 
 ---
 
@@ -33,6 +35,12 @@ Explores solving context loss in local LLMs (`Gemma 4 e2B`) without blowing cont
 - **Web Interface**: Dark-mode WhatsApp web client + live secret spectator dashboard (`/admin`) to monitor persona interactions.
 - **Model Comparison**: Benchmark comparisons between local small models (Gemma 4 e2B) and high-capacity cloud models (Groq `openai/gpt-oss-120b`).
 
+### 3. 🕷️ Autonomous Web Scraping & Lead Discovery Agent
+Autonomous multi-tool research agent targeting local IT & software companies in Goa, India:
+- **Multi-Tool Pipeline**: Combines **Apify** (Google Maps places crawling), **Exa** (semantic search), **Firecrawl** (markdown extraction), and **Azure AI Foundry** (`gpt-4.1-mini`).
+- **Cost & Guardrails**: Hard tool call budgets (`BUDGET`), circuit breaker on repeated non-discoveries (`STALE_LIMIT = 10`), and rolling history trimming (`trim_history`) to prevent context window explosion.
+- **Validation**: Deduplicates by domain and verifies live HTTP status codes before saving to `companies.csv`.
+
 ---
 
 ## 📊 Experiment Findings & Benchmarks
@@ -47,6 +55,7 @@ Explores solving context loss in local LLMs (`Gemma 4 e2B`) without blowing cont
 ### 💡 Key Technical Takeaways
 1. **Small Local Models (Gemma 4 e2B)**: Unreliable at deciding when to call memory tools dynamically during a multi-turn conversation. The solution is **code-level architecture**: running a dedicated, focused JSON-mode extraction pass after every user message to guarantee memory persistence.
 2. **Cloud / Large Models (Groq `gpt-oss-120b`)**: Excel at rich persona mimicry and capturing subtle texting dynamics directly from detailed, un-condensed persona documents without missing nuance.
+3. **LLM Scraping & Research Agents**: In our run, a single tool-calling agent (gpt-4.1-mini with Maps, Exa and Firecrawl tools) found ~12 companies in Goa before stopping, while manual search surfaced more. Likely causes: query diversification was left to the model instead of being enforced in code, candidates were trimmed from context before being saved, the model could end the run on its own, and a strict website-reachability check may have rejected valid companies. Next step is a deterministic query grid with LLM-based classification, plus logging of rejection reasons to measure where recall is lost.
 
 ---
 
@@ -63,4 +72,9 @@ Hosted the WhatsApp web app and let friends log in to chat, thinking they were t
 OPENROUTERKEY=...
 ZLMKEY=...
 GROQKEYy=...
+FOUNDRY_PROJECT_ENDPOINT=...
+APIFY_KEY=...
+EXA_KEY=...
+FIRECRAWL_KEY=...
 ```
+

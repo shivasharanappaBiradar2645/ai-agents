@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "final year project",
+    "due": "2024-10-20",
+    "done": true
+  },
+  {
+    "id": 2,
+    "title": "learn dsa",
+    "due": null,
+    "done": false
+  },
+  {
+    "id": 3,
+    "title": "study for placement",
+    "due": null,
+    "done": false
+  },
+  {
+    "id": 4,
+    "title": "exam in college",
+    "due": "2024-10-25",
+    "done": false
+  }
+]

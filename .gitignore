@@ -180,3 +180,6 @@ quotes.db
 emails.json
 .starfireraven
 memory
+voice_assistant.py
+logs
+companies.csv
