@@ -1,24 +1,18 @@
-import zai
-import os
+import os, asyncio, cognee
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = zai.ZaiClient(api_key=os.getenv("ZLMKEY"))
-
-
-messages = []
-
-while True:
-    user = input("> ")
-    messages.append({"role":"user","content":user})
-    response = client.chat.completions.create(
-        model="glm-4.5-flash",
-        messages=messages,
-        stream=False
+async def main():
+    await cognee.serve(
+        url=os.environ["COGNEE_ENDPOINT"],
+        api_key=os.environ["COGNEE_API_KEY"],
     )
-    messages.append({
-        "role":"assistant",
-        "content": response.choices[0].message.content
-    })
-    print(response.choices[0].message.content)
+
+
+    results = await cognee.recall(query_text="Who is the ceo of megalon?")
+    print(results)
+
+    await cognee.disconnect()
+
+asyncio.run(main())

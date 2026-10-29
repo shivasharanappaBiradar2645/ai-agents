@@ -471,7 +471,7 @@ while True:
             })
             messages.append({
                 "role":"assistant",
-                "content": f'COMPRESSED MEMORY {compresponse.json()["choices"][0]['message']['content']}'
+                "content": f"COMPRESSED MEMORY {compresponse.json()['choices'][0]['message']['content']}"
             })
             
 
@@ -479,7 +479,7 @@ while True:
             "role":"assistant",
             "content": response["choices"][0]['message']['content']
         })
-    print(f"vex: {response["choices"][0]['message']['content']}")
+    print(f"vex: {response['choices'][0]['message']['content']}")
     print()
     new_input = input("You: ")
     messages.append({
