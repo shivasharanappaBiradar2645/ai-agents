@@ -1,0 +1,4 @@
+context_size,prefill_speed,decode_speed,init_time,time_to_first_token,peak_gpu_mb,peak_ram_used_mb,peak_swap_used_mb,samples,exit_code
+4096,3457.42,80.77,1.6853,0.6048,1088.0,6553.6171875,0.0,24,0
+8192,3196.09,79.87,1.8436,0.6534,1128.0,6540.2109375,0.0,24,0
+16384,2771.21,79.84,1.6758,0.752,1228.0,6651.05078125,0.0,25,0
